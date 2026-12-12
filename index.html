@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Finanças" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon.png" />
+  <link rel="apple-touch-icon-precomposed" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon.png" />
+  <title>Minhas Finanças — Planejamento Pessoal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar" aria-label="Menu principal">
+      <div class="brand">
+        <img src="./icon.png" alt="Logo Minhas Finanças" class="brand-logo-img" />
+        <div>
+          <h1 class="brand-title">Minhas Finanças</h1>
+          <p class="brand-subtitle">Planejamento Pessoal</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="dashboard" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Visão Geral</span>
+        </button>
+        <button class="nav-item" data-tab="lancamentos" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Lançamentos</span>
+        </button>
+        <button class="nav-item" data-tab="orcamento" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+          <span>Orçamento</span>
+        </button>
+        <button class="nav-item" data-tab="metas" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <span>Metas</span>
+        </button>
+        <button class="nav-item" data-tab="contas" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Contas e Alertas</span>
+          <span class="nav-badge hidden" id="sidebar-alert-badge">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline btn-full" id="btn-open-data-desktop" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Backup e Planilha</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-row-main">
+          <div class="topbar-left">
+            <div class="mobile-brand">
+              <img src="./icon.png" alt="Minhas Finanças" class="mobile-brand-logo" />
+              <span class="mobile-brand-name">Minhas Finanças</span>
+            </div>
+            <h2 class="page-title" id="page-title">Visão Geral</h2>
+          </div>
+
+          <button class="topbar-action-circle mobile-only-btn" id="btn-open-data-mobile" type="button" title="Backup e Google Planilhas" aria-label="Backup e Google Planilhas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="month-picker" aria-label="Selecionar mês e ano">
+            <button class="icon-btn month-nav-btn" id="btn-prev-month" type="button" title="Mês anterior" aria-label="Mês anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="month-display-wrap">
+              <svg class="month-cal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span class="month-display-label" id="global-month-label">Dezembro 2026</span>
+              <input type="month" id="global-month-input" class="month-input-overlay" aria-label="Mês e Ano" />
+            </div>
+            <button class="icon-btn month-nav-btn" id="btn-next-month" type="button" title="Próximo mês" aria-label="Próximo mês">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- ===================== ABA 1: VISÃO GERAL ===================== -->
+        <section class="tab-panel active" id="tab-dashboard" aria-labelledby="page-title">
+          <!-- Alerta do Dia (1 alerta + Visualizar mais) -->
+          <div class="card alerts-panel" id="dashboard-alerts-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="title-icon amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </span>
+                <div>
+                  <h3>Alerta do Dia</h3>
+                  <p class="card-subtitle">Conta próxima, vencimento ou limite de orçamento</p>
+                </div>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-ver-mais-alertas" data-goto="contas" type="button">Visualizar mais →</button>
+            </div>
+            <div class="alerts-list alerts-single" id="dashboard-alerts-list"></div>
+          </div>
+
+          <!-- 4 Cards de Resumo (2x2 no celular) -->
+          <div class="kpi-grid kpi-grid-4">
+            <div class="card kpi-card kpi-green">
+              <div class="kpi-header">
+                <span class="kpi-label">Receitas do Mês</span>
+                <span class="kpi-icon green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-receitas-valor">R$ 0,00</div>
+              <div class="kpi-meta" id="kpi-receitas-meta">0 entradas no mês</div>
+            </div>
+
+            <div class="card kpi-card kpi-coral">
+              <div class="kpi-header">
+                <span class="kpi-label">Despesas do Mês</span>
+                <span class="kpi-icon coral">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-despesas-valor">R$ 0,00</div>
+              <div class="kpi-meta" id="kpi-despesas-meta">0 saídas no mês</div>
+            </div>
+
+            <div class="card kpi-card kpi-saldo" id="kpi-saldo-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Saldo do Mês</span>
+                <span class="kpi-icon blue" id="kpi-saldo-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-saldo-valor">R$ 0,00</div>
+              <div class="kpi-meta" id="kpi-saldo-meta">Receitas menos Despesas</div>
+            </div>
+
+            <div class="card kpi-card kpi-gold">
+              <div class="kpi-header">
+                <span class="kpi-label">Guardado em Metas</span>
+                <span class="kpi-icon gold">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-metas-valor">R$ 0,00</div>
+              <div class="kpi-meta" id="kpi-metas-meta">0 metas ativas</div>
+            </div>
+          </div>
+
+          <!-- Faturas dos Cartões por Mês -->
+          <div class="card invoices-panel" id="dashboard-invoices-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="title-icon navy">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </span>
+                <div>
+                  <h3>Faturas dos Cartões por Mês</h3>
+                  <p class="card-subtitle">Projeção das parcelas pendentes em cada cartão (Janeiro, Fevereiro, Março...)</p>
+                </div>
+              </div>
+              <button class="btn btn-ghost btn-sm" data-goto="lancamentos" type="button">Ver lançamentos →</button>
+            </div>
+            <div class="invoices-grid" id="dashboard-invoices-list"></div>
+          </div>
+
+          <!-- Gráficos -->
+          <div class="charts-grid">
+            <div class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h3>Receitas vs. Despesas</h3>
+                  <p class="card-subtitle">Comparativo dos últimos 6 meses</p>
+                </div>
+                <div class="chart-legend-inline">
+                  <span class="legend-dot green"></span><span>Receitas</span>
+                  <span class="legend-dot coral"></span><span>Despesas</span>
+                </div>
+              </div>
+              <div class="chart-container" id="chart-bar-container"></div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h3>Despesas por Categoria</h3>
+                  <p class="card-subtitle" id="chart-donut-subtitle">Distribuição no mês selecionado</p>
+                </div>
+              </div>
+              <div class="donut-layout" id="chart-donut-container"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== ABA 2: LANÇAMENTOS ===================== -->
+        <section class="tab-panel" id="tab-lancamentos" aria-label="Lançamentos">
+          <div class="section-header">
+            <div>
+              <h3>Receitas e Despesas</h3>
+              <p class="section-subtitle">Registre entradas, gastos no Pix, cartões parcelados e contas fixas</p>
+            </div>
+            <div class="section-btn-pair">
+              <button class="btn btn-green btn-lg" id="btn-nova-receita" type="button">+ Receita</button>
+              <button class="btn btn-coral btn-lg" id="btn-nova-despesa" type="button">+ Despesa</button>
+            </div>
+          </div>
+
+          <div class="mini-stats-row">
+            <div class="mini-stat green">
+              <span class="mini-stat-label">Receitas no Filtro</span>
+              <strong id="lanc-stat-receitas">R$ 0,00</strong>
+            </div>
+            <div class="mini-stat coral">
+              <span class="mini-stat-label">Despesas no Filtro</span>
+              <strong id="lanc-stat-despesas">R$ 0,00</strong>
+            </div>
+            <div class="mini-stat amber">
+              <span class="mini-stat-label">Pendentes / Faturas</span>
+              <strong id="lanc-stat-pendentes">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <div class="filter-bar card">
+            <div class="filter-group">
+              <label for="lanc-filter-period">Período</label>
+              <select id="lanc-filter-period" class="input">
+                <option value="month">Mês selecionado</option>
+                <option value="all">Todos os meses</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="lanc-filter-tipo">Tipo</label>
+              <select id="lanc-filter-tipo" class="input">
+                <option value="all">Todos</option>
+                <option value="receita">Receitas</option>
+                <option value="despesa">Despesas</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="lanc-filter-category">Categoria</label>
+              <select id="lanc-filter-category" class="input">
+                <option value="all">Todas</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="lanc-filter-status">Status</label>
+              <select id="lanc-filter-status" class="input">
+                <option value="all">Todos</option>
+                <option value="pago">Pago / Recebido</option>
+                <option value="pendente">Pendente</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="records-list" id="lancamentos-list"></div>
+        </section>
+
+        <!-- ===================== ABA 3: ORÇAMENTO MENSAL ===================== -->
+        <section class="tab-panel" id="tab-orcamento" aria-label="Orçamento Mensal">
+          <div class="section-header">
+            <div>
+              <h3>Orçamento Mensal por Categoria</h3>
+              <p class="section-subtitle">Defina quanto quer gastar no máximo em cada área e acompanhe o limite</p>
+            </div>
+            <button class="btn btn-navy btn-lg" id="btn-novo-limite" type="button">+ Definir Limite</button>
+          </div>
+
+          <div class="card budget-total-card" id="budget-total-card"></div>
+
+          <div class="budget-grid" id="budget-list"></div>
+        </section>
+
+        <!-- ===================== ABA 4: METAS FINANCEIRAS ===================== -->
+        <section class="tab-panel" id="tab-metas" aria-label="Metas Financeiras">
+          <div class="section-header">
+            <div>
+              <h3>Metas Financeiras</h3>
+              <p class="section-subtitle">Reserva de emergência, viagens, investimentos e sonhos</p>
+            </div>
+            <button class="btn btn-gold btn-lg" id="btn-nova-meta" type="button">+ Nova Meta</button>
+          </div>
+
+          <div class="mini-stats-row">
+            <div class="mini-stat green">
+              <span class="mini-stat-label">Total Guardado</span>
+              <strong id="metas-stat-guardado">R$ 0,00</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">Objetivo Total</span>
+              <strong id="metas-stat-objetivo">R$ 0,00</strong>
+            </div>
+            <div class="mini-stat amber">
+              <span class="mini-stat-label">Falta Guardar</span>
+              <strong id="metas-stat-falta">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <div class="goals-grid" id="metas-list"></div>
+        </section>
+
+        <!-- ===================== ABA 5: CONTAS FIXAS E ALERTAS ===================== -->
+        <section class="tab-panel" id="tab-contas" aria-label="Contas e Alertas">
+          <div class="section-header">
+            <div>
+              <h3>Contas a Pagar e Alertas</h3>
+              <p class="section-subtitle">Vencimentos dos próximos 7 dias, contas fixas e avisos no iPhone</p>
+            </div>
+            <button class="btn btn-coral btn-lg" id="btn-nova-conta-fixa" type="button">+ Nova Conta / Lembrete</button>
+          </div>
+
+          <div class="card alerts-panel">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="title-icon amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </span>
+                <div>
+                  <h3>Todos os Alertas (Próximos 7 dias)</h3>
+                  <p class="card-subtitle">Contas vencendo, faturas e categorias perto do limite</p>
+                </div>
+              </div>
+              <span class="pill pill-amber" id="contas-alerts-count">0</span>
+            </div>
+            <div class="alerts-list" id="contas-alerts-list"></div>
+          </div>
+
+          <div class="card notif-banner">
+            <div class="notif-banner-text">
+              <strong>📲 Avisos na Tela do iPhone às 06:00</strong>
+              <p class="card-subtitle">Envie suas contas pendentes para o Calendário do iPhone (aviso silencioso às 06:00 no dia do vencimento).</p>
+            </div>
+            <div class="record-actions" style="flex-wrap:wrap;">
+              <button class="btn btn-navy btn-sm" id="btn-export-ics-contas" type="button">📲 Sincronizar 06:00 no iPhone</button>
+              <button class="btn btn-outline btn-sm" id="btn-enable-notifs" type="button">🔔 Ativar Aviso no App</button>
+            </div>
+          </div>
+
+          <div class="reminders-columns">
+            <div class="card reminders-box">
+              <div class="reminders-box-header">
+                <h4>Contas Pendentes</h4>
+                <span class="pill pill-coral" id="contas-pendentes-count">0</span>
+              </div>
+              <div class="records-list compact" id="contas-pendentes-list"></div>
+            </div>
+
+            <div class="card reminders-box">
+              <div class="reminders-box-header">
+                <h4>Pagas no Mês</h4>
+                <span class="pill pill-green" id="contas-pagas-count">0</span>
+              </div>
+              <div class="records-list compact" id="contas-pagas-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Navigation (Mobile - 5 Tabs) -->
+    <nav class="bottom-nav" aria-label="Navegação inferior">
+      <button class="bottom-nav-item active" data-tab="dashboard" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        <span>Início</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="lancamentos" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>Extrato</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="orcamento" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+        <span>Orçamento</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="metas" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <span>Metas</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="contas" type="button">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="bottom-badge hidden" id="bottom-alert-badge">0</span>
+        </span>
+        <span>Contas</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===================== MODALS ===================== -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <!-- Modal: Nova/Editar Receita ou Despesa -->
+    <div class="modal hidden" id="modal-lancamento" role="dialog" aria-modal="true" aria-labelledby="modal-lanc-title">
+      <div class="modal-header">
+        <h3 id="modal-lanc-title">Novo Lançamento</h3>
+        <button class="icon-btn modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-lancamento" class="modal-body">
+        <input type="hidden" id="lanc-id" />
+        <input type="hidden" id="lanc-tipo" value="despesa" />
+
+        <div class="form-field">
+          <label for="lanc-descricao">Descrição *</label>
+          <input type="text" id="lanc-descricao" class="input" placeholder="Ex: Supermercado, Salário, Energia, Combustível..." required />
+        </div>
+
+        <div class="form-field">
+          <label for="lanc-categoria">Categoria *</label>
+          <div class="category-row">
+            <select id="lanc-categoria" class="input" required></select>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-new-cat">+ Nova</button>
+          </div>
+          <div class="new-cat-box hidden" id="new-cat-box">
+            <input type="text" id="new-cat-input" class="input" placeholder="Nome da nova categoria..." />
+            <button type="button" class="btn btn-navy btn-sm" id="btn-save-new-cat">Adicionar</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="lanc-valor">Valor (R$) *</label>
+            <input type="number" id="lanc-valor" class="input input-highlight-coral" step="any" min="0.01" placeholder="Ex: 150,00" required />
+          </div>
+          <div class="form-field">
+            <label for="lanc-data">Data *</label>
+            <input type="date" id="lanc-data" class="input" required />
+          </div>
+        </div>
+
+        <div class="form-row" id="lanc-pagamento-row">
+          <div class="form-field">
+            <label for="lanc-pagamento">Forma de pagamento</label>
+            <select id="lanc-pagamento" class="input">
+              <option value="Pix">Pix (Pago)</option>
+              <option value="Débito">Cartão de Débito (Pago)</option>
+              <option value="Dinheiro">Dinheiro (Pago)</option>
+              <option value="Cartão Bradesco">Cartão Bradesco (Dia 8)</option>
+              <option value="Cartão Mercado Pago">Cartão Mercado Pago (Dia 10)</option>
+              <option value="Cartão Nubank">Cartão Nubank</option>
+              <option value="Outro Cartão">Outro Cartão de Crédito</option>
+              <option value="Boleto / Conta Fixa">Boleto / Conta Fixa</option>
+            </select>
+          </div>
+          <div class="form-field hidden" id="lanc-parcelas-wrap">
+            <label for="lanc-parcelas">Parcelas</label>
+            <select id="lanc-parcelas" class="input">
+              <option value="1">1x (à vista na fatura)</option>
+              <option value="2">2x</option>
+              <option value="3">3x</option>
+              <option value="4">4x</option>
+              <option value="5">5x</option>
+              <option value="6">6x</option>
+              <option value="8">8x</option>
+              <option value="10">10x</option>
+              <option value="12">12x</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="lanc-status">Status *</label>
+            <select id="lanc-status" class="input" required>
+              <option value="pago">Pago / Recebido</option>
+              <option value="pendente">Pendente</option>
+            </select>
+          </div>
+          <div class="form-field hidden" id="lanc-vencimento-wrap">
+            <label for="lanc-vencimento">Data de Vencimento *</label>
+            <input type="date" id="lanc-vencimento" class="input" />
+          </div>
+        </div>
+
+        <div class="stock-debit-box" id="lanc-fixa-box">
+          <label class="checkbox-row">
+            <input type="checkbox" id="lanc-fixa" />
+            <span>🔁 Conta fixa mensal (ao pagar, gera automaticamente a do mês seguinte)</span>
+          </label>
+        </div>
+
+        <div class="form-field">
+          <label for="lanc-obs">Observações (opcional)</label>
+          <textarea id="lanc-obs" class="input" rows="2" placeholder="Detalhes adicionais..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-navy" id="btn-submit-lanc">Salvar</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal: Definir Limite de Orçamento -->
+    <div class="modal hidden" id="modal-orcamento" role="dialog" aria-modal="true" aria-labelledby="modal-orc-title">
+      <div class="modal-header">
+        <h3 id="modal-orc-title">Definir Limite Mensal</h3>
+        <button class="icon-btn modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-orcamento" class="modal-body">
+        <div class="form-field">
+          <label for="orc-categoria">Categoria de despesa *</label>
+          <select id="orc-categoria" class="input" required></select>
+        </div>
+        <div class="form-field">
+          <label for="orc-limite">Limite mensal máximo (R$) *</label>
+          <input type="number" id="orc-limite" class="input input-highlight-navy" step="any" min="1" placeholder="Ex: 800,00" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-navy">Salvar Limite</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal: Nova/Editar Meta -->
+    <div class="modal hidden" id="modal-meta" role="dialog" aria-modal="true" aria-labelledby="modal-meta-title">
+      <div class="modal-header">
+        <h3 id="modal-meta-title">Nova Meta Financeira</h3>
+        <button class="icon-btn modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-meta" class="modal-body">
+        <input type="hidden" id="meta-id" />
+        <div class="form-field">
+          <label for="meta-nome">Nome da meta *</label>
+          <input type="text" id="meta-nome" class="input" placeholder="Ex: Reserva de Emergência, Viagem, Carro..." required />
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="meta-objetivo">Valor objetivo (R$) *</label>
+            <input type="number" id="meta-objetivo" class="input input-highlight-navy" step="any" min="1" placeholder="Ex: 10000,00" required />
+          </div>
+          <div class="form-field">
+            <label for="meta-atual">Já guardado (R$)</label>
+            <input type="number" id="meta-atual" class="input input-highlight-green" step="any" min="0" value="0" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="meta-prazo">Prazo desejado (opcional)</label>
+          <input type="date" id="meta-prazo" class="input" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-gold">Salvar Meta</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal: Aportar na Meta -->
+    <div class="modal hidden" id="modal-aporte" role="dialog" aria-modal="true" aria-labelledby="modal-aporte-title">
+      <div class="modal-header">
+        <h3 id="modal-aporte-title">Aportar na Meta</h3>
+        <button class="icon-btn modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-aporte" class="modal-body">
+        <input type="hidden" id="aporte-meta-id" />
+        <p class="card-subtitle" id="aporte-meta-desc"></p>
+        <div class="form-field">
+          <label for="aporte-valor">Valor guardado agora (R$) *</label>
+          <input type="number" id="aporte-valor" class="input input-highlight-green" step="any" min="0.01" placeholder="Ex: 250,00" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-green">Confirmar Aporte</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal: Backup, CSV e Google Planilhas -->
+    <div class="modal hidden" id="modal-data" role="dialog" aria-modal="true" aria-labelledby="modal-data-title">
+      <div class="modal-header">
+        <h3 id="modal-data-title">Backup e Google Planilhas</h3>
+        <button class="icon-btn modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body data-modal-body">
+        <div class="data-section">
+          <h4>☁️ Sincronização Automática — Google Planilhas</h4>
+          <p class="data-desc">Cole o link do Web App da sua planilha no Google Drive para atualizar automaticamente ao salvar e todo dia às 23:00.</p>
+          <div class="form-field" style="margin-bottom:10px;">
+            <label for="sheets-webhook-url">URL do Google Apps Script</label>
+            <input type="url" id="sheets-webhook-url" class="input" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <label class="checkbox-row" style="margin-bottom:10px;">
+            <input type="checkbox" id="sheets-auto-sync" checked />
+            <span>Backup automático ao salvar e todo dia às 23:00</span>
+          </label>
+          <div class="data-btn-grid">
+            <button type="button" class="btn btn-navy" id="btn-save-sheets-url">Salvar Conexão</button>
+            <button type="button" class="btn btn-green" id="btn-sync-sheets-now">☁️ Sincronizar Agora</button>
+          </div>
+          <p class="data-desc" id="sheets-sync-status" style="margin-top:8px; margin-bottom:0;">Status: não configurado</p>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="data-section">
+          <h4>Exportar Relatório (CSV / Excel)</h4>
+          <div class="data-btn-grid">
+            <button type="button" class="btn btn-green" id="btn-export-csv-month">Relatório do Mês (CSV)</button>
+            <button type="button" class="btn btn-outline" id="btn-export-csv-all">Relatório Completo (CSV)</button>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="data-section">
+          <h4>Backup de Segurança (JSON)</h4>
+          <div class="data-btn-grid">
+            <button type="button" class="btn btn-navy" id="btn-backup-json">Fazer Backup (JSON)</button>
+            <label class="btn btn-outline file-btn">
+              Restaurar Backup (JSON)
+              <input type="file" id="input-restore-json" accept="application/json,.json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="data-section">
+          <button type="button" class="btn btn-danger-outline btn-sm btn-full" id="btn-clear-all">Limpar Todos os Dados</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
