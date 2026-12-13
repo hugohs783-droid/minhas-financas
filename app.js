@@ -1166,9 +1166,87 @@
     });
   }
 
+  // Pré-preenchimento rápido via Apple Pay / Atalhos do iPhone
+  // Exemplo: ?novo=despesa&valor=45,90&loja=Supermercado&cartao=Bradesco
+  function parseBRCurrencyParam(raw) {
+    if (!raw) return '';
+    let cleaned = String(raw).replace(/[^\d.,]/g, '').trim();
+    if (!cleaned) return '';
+    if (cleaned.includes(',') && cleaned.includes('.')) {
+      cleaned = cleaned.replace(/\./g, '').replace(',', '.');
+    } else if (cleaned.includes(',')) {
+      cleaned = cleaned.replace(',', '.');
+    }
+    const num = parseFloat(cleaned);
+    return Number.isNaN(num) || num <= 0 ? '' : num.toFixed(2);
+  }
+
+  function guessCategoryFromMerchant(merchant) {
+    const m = String(merchant || '').toLowerCase();
+    if (/supermercado|mercado|padaria|a[çc]ougue|ifood|restaurante|lanchonete|pizza|caf[eé]|hortifruti|atacad/.test(m)) return 'Alimentação';
+    if (/posto|combust|gasolina|etanol|uber|99|estacionamento|ped[aá]gio|oficina|auto/.test(m)) return 'Transporte';
+    if (/farm[aá]cia|drogaria|drogasil|raia|pacheco|cl[ií]nica|hospital|m[eé]dico|odonto|lab/.test(m)) return 'Saúde';
+    if (/netflix|spotify|amazon|apple|google|youtube|globoplay|disney|prime/.test(m)) return 'Assinaturas';
+    if (/cinema|bar|show|viagem|hotel|pousada|ingresso/.test(m)) return 'Lazer';
+    if (/curso|escola|faculdade|livro|livraria/.test(m)) return 'Educação';
+    return state.categoriasDespesa[0] || 'Outros';
+  }
+
+  function matchCardFromParam(cardParam) {
+    const c = String(cardParam || '').toLowerCase();
+    if (!c) return 'Outro Cartão';
+    if (c.includes('bradesco')) return 'Cartão Bradesco';
+    if (c.includes('mercado')) return 'Cartão Mercado Pago';
+    if (c.includes('nubank') || c.includes('nu ')) return 'Cartão Nubank';
+    if (c.includes('d[eé]bito') || c.includes('debito')) return 'Débito';
+    if (c.includes('pix')) return 'Pix';
+    return 'Outro Cartão';
+  }
+
+  function checkApplePayShortcutParams() {
+    const params = new URLSearchParams(window.location.search);
+    const novo = params.get('novo');
+    const valorRaw = params.get('valor');
+    const lojaRaw = params.get('loja');
+    const cartaoRaw = params.get('cartao');
+
+    if (!novo && !valorRaw && !lojaRaw) return;
+
+    const tipo = novo === 'receita' ? 'receita' : 'despesa';
+    switchTab('lancamentos');
+    openLancForm(tipo);
+
+    if (lojaRaw) {
+      document.getElementById('lanc-descricao').value = lojaRaw.trim();
+      if (tipo === 'despesa') {
+        const guessed = guessCategoryFromMerchant(lojaRaw);
+        if (state.categoriasDespesa.includes(guessed)) {
+          document.getElementById('lanc-categoria').value = guessed;
+        }
+      }
+    }
+
+    const parsedVal = parseBRCurrencyParam(valorRaw);
+    if (parsedVal) {
+      document.getElementById('lanc-valor').value = parsedVal;
+    }
+
+    if (tipo === 'despesa' && cartaoRaw) {
+      document.getElementById('lanc-pagamento').value = matchCardFromParam(cartaoRaw);
+      applyPaymentDefaults();
+    }
+
+    // Limpa os parâmetros da URL para não reabrir ao recarregar
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+    showToast('Dados do Apple Pay preenchidos! Confira e toque em Salvar.', 'success');
+  }
+
   // Inicialização
   bindEvents();
   renderAll();
+  checkApplePayShortcutParams();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
   const params = new URLSearchParams(window.location.search);
   if (params.get('backup') === '1' || (new Date().getHours() >= 23 && localStorage.getItem('minhas_financas_last_23h') !== todayStr())) {
